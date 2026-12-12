@@ -50,7 +50,7 @@ export const CATEGORIES: Category[] = [
     stageCounts: [7, 4, 3, 2, 24],
     automation: {
       when: "The deposit clears",
-      then: "Send the music licence form and book the second shooter",
+      then: "Send the music licence form and set a task to book the second shooter",
     },
   },
   {
@@ -94,8 +94,8 @@ export const CATEGORIES: Category[] = [
     ],
     stageCounts: [23, 9, 6, 4, 61],
     automation: {
-      when: "A hold expires in 48 hours",
-      then: "Chase the couple and flag the date as at risk",
+      when: "A hold is placed",
+      then: "Send the hold terms and chase in five days if they go quiet",
     },
   },
   {
@@ -110,7 +110,7 @@ export const CATEGORIES: Category[] = [
     stageCounts: [14, 6, 5, 3, 37],
     automation: {
       when: "It is fourteen days out",
-      then: "Request the final headcount and dietaries, twice if they go quiet",
+      then: "Request the final headcount and dietaries, again in three days unless they reply",
     },
   },
   {
@@ -139,7 +139,7 @@ export const CATEGORIES: Category[] = [
     ],
     stageCounts: [13, 7, 4, 3, 27],
     automation: {
-      when: "The trial is finished",
+      when: "It is two days out",
       then: "Send the timing plan and the night-before hair-wash reminder",
     },
   },
@@ -184,8 +184,8 @@ export const CATEGORIES: Category[] = [
     ],
     stageCounts: [5, 3, 2, 2, 14],
     automation: {
-      when: "A supplier goes quiet for five days",
-      then: "Nudge them, copy nobody, and tell you only if they still ignore it",
+      when: "A booking is confirmed",
+      then: "Apply the supplier checklist and assign the lead planner",
     },
   },
 ];

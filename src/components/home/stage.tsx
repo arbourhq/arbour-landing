@@ -33,8 +33,8 @@ import type { Stage as StageContent } from "@/content/stages";
 function claimRules(i: number) {
   return [
     i > 0 ? "border-t border-rule" : "",
-    i === 1 ? "sm:border-t-0 sm:border-l lg:border-l-0 lg:border-t" : "",
-    i === 3 ? "sm:border-l lg:border-l-0" : "",
+    i === 1 ? "sm:border-t-0 lg:border-t" : "",
+    i % 2 === 1 ? "sm:border-l lg:border-l-0" : "",
   ].join(" ");
 }
 

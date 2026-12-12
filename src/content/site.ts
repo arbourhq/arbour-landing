@@ -30,8 +30,9 @@ export const SITE = {
 } as const;
 
 /**
- * The product hosts. Sign-up takes name, email and password, then an email
- * code, and the 14-day trial starts without a card. The help centre is public
+ * The product hosts. Sign-up starts with email, Google or Microsoft, then
+ * name and password and an email code, and the 14-day trial starts without a
+ * card. The help centre is public
  * on the app host and needs no session.
  */
 export const APP = {

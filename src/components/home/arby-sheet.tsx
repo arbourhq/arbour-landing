@@ -15,7 +15,7 @@ const { width: W, height: H } = ARBY_CAPTURE;
 
 /** Source pixels: the header and questions, then the composer and model. */
 const SLICES = [
-  [0, 700],
+  [0, 960],
   [1456, H],
 ] as const;
 
