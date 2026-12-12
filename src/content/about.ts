@@ -85,7 +85,7 @@ export const RULES = [
   },
   {
     title: "Nobody gets charged per couple",
-    body: "A busy season should not cost you more to record. Price is per seat, and a good year is yours.",
+    body: "A busy season should not cost you more to record. The plan is a flat price, and a good year is yours.",
   },
   {
     title: "Weddings first",

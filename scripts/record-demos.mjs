@@ -83,7 +83,7 @@ const demos = [
     prepare: async (page) => {
       await page.getByRole("tab", { name: "Money", exact: true }).click();
       await page
-        .getByRole("button", { name: "Open", exact: true })
+        .getByRole("button", { name: /^Open QUO-/ })
         .first()
         .click();
       await page
@@ -120,8 +120,12 @@ const demos = [
     description:
       "Explore a booking's money and documents, then return to its overview.",
     record: async (page) => {
+      // A tab's name carries its badge ("Money Overdue"), so match the start.
       for (const name of ["Money", "Documents", "Overview"]) {
-        await click(page, page.getByRole("tab", { name, exact: true }));
+        await click(
+          page,
+          page.getByRole("tab", { name: new RegExp(`^${name}`) }),
+        );
         await hold(page, 1000);
       }
     },

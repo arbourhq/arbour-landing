@@ -35,8 +35,8 @@ const CLAIMS = [
     title: "No hostages",
     lines: [
       "Import from Studio Ninja, Dubsado, Pixieset or Sprout Studio, or map your own CSV.",
-      "API keys on every plan. Outbound webhooks on Studio and House.",
-      "Xero and QuickBooks Online sync, CSV from every report.",
+      "API keys and the full API reference on every plan. Outbound webhooks on Studio and House.",
+      "Export the whole organisation as one ZIP, files included, whenever you like.",
       "Lock-in is not a business model, it is a hostage situation.",
     ],
   },
@@ -45,7 +45,7 @@ const CLAIMS = [
     lines: [
       "Australian dollars, GST included, ABN on the tax invoice.",
       "Dates the right way round. Weeks start on Monday.",
-      "Gmail and Microsoft 365, Stripe, Xero, QuickBooks.",
+      "Gmail and Microsoft 365, Stripe, Xero, QuickBooks, Flodesk.",
       "Support answered by one of the two founders, Saturdays included.",
     ],
   },
@@ -53,7 +53,7 @@ const CLAIMS = [
     title: "Never assumes a wedding",
     lines: [
       "Jobs, not weddings. Contacts, not couples.",
-      "A corporate function or a commercial shoot runs through the same board.",
+      "A corporate function or a commercial shoot gets its own workflow, or shares yours.",
       "Custom fields carry what your category needs, nothing hard-coded.",
       "Pick a category at sign-up and the starter fields, questions and stages are there.",
     ],

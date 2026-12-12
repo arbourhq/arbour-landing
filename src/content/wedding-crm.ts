@@ -22,7 +22,7 @@ export const WEDDING_CRM = {
   australianFacts: [
     {
       title: "AUD and GST",
-      body: "Plan prices are in Australian dollars and include GST. Tax invoices carry your ABN and your invoice numbering. Payment plans can put a deposit on acceptance and the balance before the event.",
+      body: "Plan prices are in Australian dollars and include GST. Tax invoices carry your ABN and your invoice numbering. Payment plans can put a deposit on acceptance and the balance before or after the event.",
     },
     {
       title: "Xero and QuickBooks",
@@ -40,7 +40,7 @@ export const WEDDING_CRM = {
     {
       question: "Does it cover your work after booking?",
       answer:
-        "Check the calendar, crew, questionnaires and run sheets alongside the sales pipeline. Arbour keeps them on the booking, with roles controlling who can see the money.",
+        "Check the calendar, crew, hire stock, tasks, questionnaires and run sheets alongside the sales pipeline. Arbour keeps them on the booking, with roles controlling who can see the money.",
       href: "/#stage-day",
       link: "See the calendar and run sheets",
     },
