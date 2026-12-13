@@ -1,149 +1,120 @@
 "use client";
 
+import { DeskObject } from "./miniatures/desk-object";
+import { useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useCategory } from "@/components/category-context";
-import { ArbySheet } from "@/components/home/arby-sheet";
-import { CaptureFrame } from "@/components/home/capture-frame";
-import { NeedsYou } from "@/components/home/needs-you";
-import { Reserve } from "@/components/ui/reserve";
+import { ArbySheet } from "./arby-sheet";
+import { CaptureFrame } from "./capture-frame";
+import { NeedsYou } from "./needs-you";
 import { Row } from "@/components/ui/row";
-import { Split } from "@/components/motion/split";
 import { PRODUCT } from "@/content/product";
-import { CATEGORIES } from "@/content/categories";
 import { AUTOMATION_CAPTURE } from "@/content/stages";
-import { standing } from "@/components/arby/poses/standing";
 
-/**
- * The page's one statement, and the punchline to the five stages above it:
- * that is what the product does, this is what is left for you. Under it, in
- * three ruled rows, the three things that make the line true, each beside the
- * screen that proves it: the overview's Needs you block running down to
- * empty, an automation rule (written for the chosen category) beside the real
- * automations screen, and Arby beside the real Arby sheet, shown whole
- * (see ArbySheet).
- *
- * The standing bird is the still fallback for the page's scroll companion,
- * shown only when motion is reduced, disabled or unavailable.
- */
-
-const AUTOMATION_WHENS = CATEGORIES.map((c) => c.automation.when);
-const AUTOMATION_THENS = CATEGORIES.map((c) => c.automation.then);
-
-const CELL_TEXT = "px-5 py-8 sm:px-8 sm:py-10 lg:col-span-5 lg:px-12 lg:py-12";
-const CELL_MEDIA =
-  "cell-rule-t bg-panel p-3 sm:p-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:border-rule lg:p-8";
+const features = [
+  { id: "overview", name: "Your morning overview" },
+  { id: "automations", name: "Automations" },
+  { id: "arby", name: "Arby, your assistant" },
+] as const;
 
 export function Quiet() {
   const { category } = useCategory();
-
+  const [active, setActive] =
+    useState<(typeof features)[number]["id"]>("overview");
   return (
-    <Row labelledBy="quiet-title">
-      <div
-        data-reveal
-        className="px-5 pt-16 pb-12 sm:px-8 sm:pt-24 sm:pb-16 lg:px-12"
-      >
+    <Row band="bottle" labelledBy="quiet-title">
+      <div className="flex items-center gap-3 px-5 pt-12 pb-8 sm:gap-8 sm:px-8 sm:pt-16 lg:px-12">
         <h2
           id="quiet-title"
-          className="headline m-0 text-statement text-ink [text-wrap:initial]"
+          className="headline text-[clamp(2.8rem,7vw,6.5rem)] leading-[.92] text-on-dark"
         >
-          <Split text="Nothing needs you." />
+          Nothing needs you.
         </h2>
+        <DeskObject
+          subject="coffee"
+          label="Turn the coffee cup"
+          replayOn={active}
+          className="size-[clamp(5rem,11vw,10rem)] -rotate-12"
+        />
       </div>
-
-      <div className="cell-rule-t grid lg:grid-cols-12">
-        <div className={`develop ${CELL_TEXT}`}>
-          <p className="m-0 max-w-[46ch] text-lead text-ink-secondary">
-            {PRODUCT.overview}
-          </p>
+      <div className="grid items-center gap-6 px-5 pb-14 sm:px-8 sm:pb-20 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:px-12">
+        <div>
+          {features.map(({ id, name }) => {
+            const open = active === id;
+            return (
+              <div
+                key={id}
+                className="border-t border-on-dark/25 last:border-b"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-disabled={open}
+                    aria-controls={`quiet-${id}`}
+                    onClick={() => setActive(id)}
+                    className="headline flex min-h-16 w-full items-center justify-between gap-4 text-left text-section text-on-dark hover:underline hover:underline-offset-4 aria-disabled:cursor-default"
+                  >
+                    {name}
+                    <ChevronDown
+                      aria-hidden
+                      size={20}
+                      className={open ? "rotate-180" : ""}
+                    />
+                  </button>
+                </h3>
+                <div
+                  id={`quiet-${id}`}
+                  hidden={!open}
+                  className="animate-swap pb-6"
+                >
+                  <p className="max-w-[52ch] text-body text-on-dark/90">
+                    {PRODUCT[id]}
+                  </p>
+                  {id === "automations" && (
+                    <div className="mt-5 rounded-md border border-on-dark/25 p-4">
+                      <p className="mono-label mb-2 text-on-dark/80">
+                        Example for {category.name}
+                      </p>
+                      <p>
+                        {category.automation.when}. {category.automation.then}.
+                      </p>
+                    </div>
+                  )}
+                  {id === "arby" && (
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-controls="arby-help"
+                      onClick={() =>
+                        window.dispatchEvent(new Event("arby-help-open"))
+                      }
+                      className="mt-4 inline-flex min-h-11 items-center gap-3 font-semibold underline underline-offset-4"
+                    >
+                      Ask Arby about Arbour <ArrowRight aria-hidden size={16} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <div
-          className={`develop ${CELL_MEDIA}`}
-          style={{ "--develop-at": "3%" } as React.CSSProperties}
-        >
-          <NeedsYou />
-        </div>
-      </div>
-
-      <div className="cell-rule-t grid lg:grid-cols-12">
-        <div className={`develop flex flex-col gap-6 ${CELL_TEXT}`}>
-          <div>
-            <h3 className="headline m-0 text-section text-ink">Automations</h3>
-            <p className="m-0 mt-3 max-w-[46ch] text-body text-ink-secondary">
-              {PRODUCT.automations}
-            </p>
+        <div className="grid min-h-[18rem] items-center rounded-md bg-panel p-3 text-ink [--focus:var(--bottle)] sm:min-h-[24rem] sm:p-6 lg:min-h-[28rem]">
+          <div key={active} className="animate-swap">
+            {active === "overview" ? (
+              <div className="mx-auto max-w-[28rem]">
+                <NeedsYou />
+              </div>
+            ) : active === "arby" ? (
+              <ArbySheet className="mx-auto w-full max-w-[21rem]" />
+            ) : (
+              <CaptureFrame
+                capture={AUTOMATION_CAPTURE}
+                sizes="(max-width:1024px) 90vw, 640px"
+                caption="Real screen, seed data · Automations"
+              />
+            )}
           </div>
-
-          <div
-            key={category.name}
-            className="animate-swap overflow-hidden rounded-md border border-border-default bg-page"
-          >
-            <div className="flex items-baseline gap-3 px-4 py-3">
-              <span className="mono-label w-9 shrink-0 text-ink-muted">
-                When
-              </span>
-              <span className="text-ui text-ink">
-                <Reserve
-                  text={category.automation.when}
-                  all={AUTOMATION_WHENS}
-                />
-              </span>
-            </div>
-            <div className="flex items-baseline gap-3 border-t border-line px-4 py-3">
-              <span className="mono-label w-9 shrink-0 text-ink-muted">
-                Then
-              </span>
-              <span className="text-ui text-ink">
-                <Reserve
-                  text={category.automation.then}
-                  all={AUTOMATION_THENS}
-                />
-              </span>
-            </div>
-            <p className="m-0 border-t border-line bg-panel px-4 py-2.5 text-caption text-ink-muted">
-              A rule written for {category.name}. Illustrative.
-            </p>
-          </div>
-        </div>
-        <div
-          className={`develop ${CELL_MEDIA}`}
-          style={{ "--develop-at": "3%" } as React.CSSProperties}
-        >
-          <CaptureFrame
-            capture={AUTOMATION_CAPTURE}
-            sizes="(max-width: 1024px) calc(100vw - 48px), 720px"
-            caption="Real screen, seed data · Automations"
-          />
-        </div>
-      </div>
-
-      <div className="cell-rule-t grid lg:grid-cols-12">
-        <div className={`develop ${CELL_TEXT}`}>
-          <button
-            type="button"
-            aria-label="Open Arby Help"
-            aria-haspopup="dialog"
-            aria-controls="arby-help"
-            onClick={() => window.dispatchEvent(new Event("arby-help-open"))}
-            className="arby-static mb-6 flex w-fit items-end rounded-md border border-border-default bg-bottle-wash px-4 pt-1 transition-transform duration-[var(--duration-pop)] ease-overshoot hover:-translate-y-[3px]"
-          >
-            <svg
-              viewBox="0 0 1000 1000"
-              fill="none"
-              aria-hidden="true"
-              className="size-40"
-            >
-              {standing.render("arby-static")}
-            </svg>
-          </button>
-          <h3 className="headline m-0 text-section text-ink">Arby</h3>
-          <p className="m-0 mt-3 max-w-[46ch] text-body text-ink-secondary">
-            {PRODUCT.arby}
-          </p>
-        </div>
-        <div
-          data-reveal
-          className={`flex items-center justify-center ${CELL_MEDIA}`}
-        >
-          <ArbySheet className="reveal-rise w-full max-w-[24rem]" />
         </div>
       </div>
     </Row>

@@ -19,11 +19,7 @@ export function useCategory() {
   return ctx;
 }
 
-/**
- * Picking a category in the hero re-skins the hero mock and the pipeline
- * further down the page. The product tabs are screenshots now, so they do not
- * follow the choice.
- */
+/** Share the trade across the planner, pipeline and automation example. */
 export function CategoryProvider({ children }: { children: React.ReactNode }) {
   const [index, setIndex] = useState(0);
 

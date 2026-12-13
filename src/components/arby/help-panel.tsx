@@ -1,15 +1,9 @@
 "use client";
 
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type RefObject,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Send, X } from "lucide-react";
-import { Mark } from "@/components/wordmark";
 import { APP } from "@/content/site";
 import {
   HISTORY_LIMIT,
@@ -18,19 +12,72 @@ import {
 } from "@/lib/arby-help/messages";
 import "./help-panel.css";
 
-type Props = {
-  open: boolean;
-  panelRef: RefObject<HTMLDialogElement | null>;
-  onClose: () => void;
-};
-
 const starters = [
   "How does the trial work?",
   "Can I move from another CRM?",
   "Which plan suits my business?",
 ];
 
-export function HelpPanel({ open, panelRef, onClose }: Props) {
+function ArbyMark() {
+  return (
+    <Image
+      src="/arby.webp"
+      alt=""
+      width={40}
+      height={40}
+      unoptimized
+      className="arby-mark"
+    />
+  );
+}
+
+export function ArbyHelp() {
+  const [open, setOpen] = useState(false);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+
+  function openHelp() {
+    const active = document.activeElement;
+    trigger.current =
+      active instanceof HTMLButtonElement ? active : launcher.current;
+    setOpen(true);
+  }
+
+  useEffect(() => {
+    window.addEventListener("arby-help-open", openHelp);
+    return () => window.removeEventListener("arby-help-open", openHelp);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open) {
+      trigger.current?.focus({ preventScroll: true });
+      trigger.current = null;
+    }
+  }, [open]);
+
+  return (
+    <>
+      <button
+        ref={launcher}
+        type="button"
+        className="arby-launcher"
+        hidden={open}
+        aria-label="Open Arby Help"
+        title="Ask Arby"
+        aria-haspopup="dialog"
+        aria-controls="arby-help"
+        aria-expanded={open}
+        onClick={openHelp}
+      >
+        <ArbyMark />
+      </button>
+      <HelpPanel open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}
+
+function HelpPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const panelRef = useRef<HTMLDialogElement>(null);
   const [messages, setMessages] = useState<HelpMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
@@ -77,7 +124,7 @@ export function HelpPanel({ open, panelRef, onClose }: Props) {
       window.visualViewport?.removeEventListener("resize", fitViewport);
       window.visualViewport?.removeEventListener("scroll", fitViewport);
     };
-  }, [open, panelRef]);
+  }, [open]);
 
   useEffect(() => {
     if (open && followLatest.current && log.current)
@@ -186,7 +233,6 @@ export function HelpPanel({ open, panelRef, onClose }: Props) {
       className="arby-help"
       open={open}
       hidden={!open}
-      data-arby-ui
       aria-labelledby="arby-help-title"
       aria-describedby="arby-help-description"
       onKeyDown={(event) => {
@@ -197,11 +243,7 @@ export function HelpPanel({ open, panelRef, onClose }: Props) {
       }}
     >
       <header className="arby-help-header">
-        {/* The console's Arby mark: the white A on a Bottle square, square
-            because it is the brand, not a person. */}
-        <span className="arby-help-mark" aria-hidden="true">
-          <Mark tone="white" className="size-5" />
-        </span>
+        <ArbyMark />
         <div>
           <h2 id="arby-help-title">Arby Help</h2>
           <p id="arby-help-description">A little help from Arbour's AI.</p>

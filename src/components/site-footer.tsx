@@ -42,27 +42,43 @@ function Column({
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ home = false }: { home?: boolean }) {
   return (
     <footer className="ruled band-bottle">
       <div className="sheet">
         <div className="grid lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
           <div className="px-5 py-10 sm:px-8">
             <Link href="/" aria-label="Arbour, home" className="inline-block">
-              <Wordmark tone="white" title={null} className="text-section" />
+              <Wordmark
+                tone="white"
+                title={null}
+                className={
+                  home ? "text-[clamp(2.625rem,5vw,4.5rem)]" : "text-section"
+                }
+              />
             </Link>
-            <p className="headline m-0 mt-8 max-w-[18ch] text-section text-on-dark">
-              {SITE.tagline}.
-            </p>
+            {!home && (
+              <p className="headline m-0 mt-8 max-w-[18ch] text-section text-on-dark">
+                {SITE.tagline}.
+              </p>
+            )}
             <p className="m-0 mt-3 max-w-[42ch] text-body text-on-dark/75">
-              Sales CRM and project management in one, built for nothing except
-              the wedding industry. One record carries a job from &ldquo;are you
-              free?&rdquo; to the final invoice.
+              {home ? (
+                "Australian wedding CRM and project management for people who work weekends."
+              ) : (
+                <>
+                  Sales CRM and project management in one, built for nothing
+                  except the wedding industry. One record carries a job from
+                  &ldquo;are you free?&rdquo; to the final invoice.
+                </>
+              )}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href={APP.signUp} className={buttonClass("onDark", "md")}>
-                Start free trial
-              </a>
+              {!home && (
+                <a href={APP.signUp} className={buttonClass("onDark", "md")}>
+                  Start free trial
+                </a>
+              )}
               <a href={APP.help} className={buttonClass("onDark", "md")}>
                 Help centre
                 <ArrowUpRight aria-hidden />
@@ -163,7 +179,9 @@ export function SiteFooter() {
             Open · {TRIAL_DAYS} days free · no card
           </p>
           <p className="mono-label m-0 text-on-dark/60 lg:ml-auto">
-            Made in Australia for people who work weekends
+            {home
+              ? "Made in Australia"
+              : "Made in Australia for people who work weekends"}
           </p>
         </div>
       </div>

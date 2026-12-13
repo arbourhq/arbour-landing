@@ -1,11 +1,37 @@
-/*
- * Arby Help, drawn as the console draws its Arby sheet: floating chrome (a
- * white panel, a Line border, 6px corners and the lifted shadow, the one
- * kind of object allowed to blur), the Bottle square mark beside a Bricolage
- * title, starter questions as bordered rows, the reader's own words in a
- * sunken Panel bubble and the reply as plain column text, and the console's
- * composer at the foot. Its top edge is Arby's perch while it is open.
- */
+.arby-launcher {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--bottle-wash);
+  box-shadow: var(--shadow-lifted);
+}
+.arby-launcher:hover {
+  border-color: var(--bottle);
+}
+.arby-mark {
+  flex-shrink: 0;
+  /* The product's 1px edge follows the feathers on the transparent avatar. */
+  --arby-edge: #f5e7d0;
+  filter: drop-shadow(1px 0 0 var(--arby-edge))
+    drop-shadow(-1px 0 0 var(--arby-edge)) drop-shadow(0 1px 0 var(--arby-edge))
+    drop-shadow(0 -1px 0 var(--arby-edge));
+}
+html:has(.arby-launcher) {
+  scroll-padding-bottom: calc(60px + max(24px, env(safe-area-inset-bottom)));
+}
+:root:not([data-js]) .arby-launcher,
+.arby-launcher[hidden] {
+  display: none;
+}
+
 .arby-help {
   position: fixed;
   z-index: 60;
@@ -21,7 +47,7 @@
   display: flex;
   flex-direction: column;
   width: min(400px, calc(100vw - 24px));
-  height: min(660px, calc(var(--help-viewport-height, 100dvh) - 180px));
+  height: min(660px, calc(var(--help-viewport-height, 100dvh) - 120px));
   overflow: hidden;
   color: var(--ink);
   background: var(--page);
@@ -51,15 +77,6 @@
   gap: 12px;
   padding: 18px 16px 14px 20px;
   border-bottom: 1px solid var(--line);
-}
-.arby-help-mark {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: var(--bottle);
 }
 .arby-help-header > div {
   min-width: 0;
@@ -338,12 +355,22 @@
 }
 
 @media (max-width: 639px) {
+  .arby-launcher {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+  }
+  .arby-launcher .arby-mark {
+    width: 32px;
+    height: 32px;
+  }
   .arby-help {
     right: 12px;
     bottom: calc(
       max(12px, env(safe-area-inset-bottom)) + var(--help-keyboard-inset, 0px)
     );
-    height: min(640px, calc(var(--help-viewport-height, 100dvh) - 160px));
+    height: min(640px, calc(var(--help-viewport-height, 100dvh) - 104px));
   }
   .arby-help-header {
     padding: 14px 12px 12px 16px;
@@ -376,6 +403,7 @@
   padding-top: 6px;
 }
 @media print {
+  .arby-launcher,
   .arby-help {
     display: none;
   }

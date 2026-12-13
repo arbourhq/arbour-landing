@@ -44,10 +44,9 @@ initial HTML with `node scripts/check-seo.mjs http://localhost:3100`.
 
 ## Arby Help
 
-Click Arby on the home page to open support chat. The same bird
-lands on the panel, stays through scrolling and resizing, then returns to page
-perches when it closes. Reduced motion uses a still bird. Closing keeps the
-conversation in memory until navigation or refresh; **New chat** clears it.
+The fixed Arby button in the bottom right of the home page opens support
+chat. The Arby section of the overview opens the same panel. Closing it
+keeps the conversation until navigation or refresh. **New chat** clears it.
 
 Add `ANTHROPIC_API_KEY` to `.env.local` and the hosting environment. The
 server-only `/api/arby-help` route calls the Anthropic Messages API with
@@ -62,14 +61,27 @@ visitor accounts or actions. Keep the shared content current when the product ch
 question. This app does not persist chat transcripts.
 
 `bun run test:arby-help` checks validation, provider configuration, errors and
-rate limits. `bun run test:arby` checks the companion's flight geometry. The
+rate limits. `bun run test:arby` checks the launcher and icon. The
 server has a per-process backstop of 12 requests per client and 60 total per
 minute. Production hosting should overwrite forwarded IP headers and enforce
 a shared rate limit across instances for `/api/arby-help`.
 
+## Homepage miniatures
+
+The Three.js models live in `src/components/home/miniatures/`. The planner
+and invitation each have a renderer. All smaller objects share a third
+renderer and copy their frames to local canvases. Scenes start near the
+viewport and stop drawing when settled or out of view. Each object keeps
+its still if WebGL is unavailable.
+
+Run `bun scripts/render-miniatures.mjs` after changing the models. It uses the
+same Playwright installation as the product recordings below. It writes WebP
+files and their source notes to `public/miniatures/` without starting the app
+or signing in.
+
 ## Product recordings
 
-Each of the five landing-page stages uses one full-width animated
+Each of the five illustrated stage links opens an animated
 WebP recording of the seeded local Arbour app. Static posters load first, and
 remain in place for reduced motion, hidden tabs and offscreen frames. Stop demo
 returns to the poster; Play demo restarts the recording.
