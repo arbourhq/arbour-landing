@@ -8,7 +8,7 @@
 export type Interval = "monthly" | "yearly";
 
 export type Tier = {
-  name: string;
+  name: "Solo" | "Studio" | "House";
   who: string;
   /** Dollars per interval. Null on House, which is arranged by hand. */
   price: { monthly: number; yearly: number } | null;

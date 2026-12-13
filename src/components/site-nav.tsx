@@ -15,7 +15,7 @@ import { APP, NAV_LINKS } from "@/content/site";
 function scrollToId(id: string) {
   const target = document.getElementById(id);
   if (!target) return false;
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  target.scrollIntoView({ block: "start" });
   return true;
 }
 
@@ -35,6 +35,14 @@ const LINK =
 export function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const home = pathname === "/";
+  const links = home
+    ? [
+        NAV_LINKS[0],
+        { href: "/#vendors", label: "Vendors" },
+        ...NAV_LINKS.slice(1),
+      ]
+    : NAV_LINKS;
   const bar = useRef<HTMLElement>(null);
   const progress = useRef<HTMLSpanElement>(null);
 
@@ -63,6 +71,8 @@ export function SiteNav() {
       frame = 0;
       const el = progress.current;
       if (!el) return;
+      if (bar.current)
+        bar.current.dataset.scrolled = String(window.scrollY > 8);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       el.style.transform = `scaleX(${p})`;
@@ -108,6 +118,12 @@ export function SiteNav() {
     if ((path || "/") !== pathname) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
+    if (id.startsWith("stage-")) {
+      event.preventDefault();
+      if (location.hash === `#${id}`) scrollToId(id);
+      else location.hash = id;
+      return;
+    }
     if (scrollToId(id)) {
       event.preventDefault();
       history.replaceState(null, "", `#${id}`);
@@ -123,25 +139,36 @@ export function SiteNav() {
         ref={bar}
         aria-label="Main"
         data-open={menuOpen}
-        className="sheet-frame pointer-events-auto relative overflow-hidden rounded-md border border-line bg-page shadow-lifted"
+        className={`sheet-frame pointer-events-auto relative overflow-hidden border border-line bg-page ${home ? "rounded-md transition-shadow duration-200 data-[scrolled=true]:shadow-lifted" : "rounded-md shadow-lifted"}`}
       >
-        <div className="flex h-14 items-center gap-6 pr-2 pl-4 sm:pl-5">
+        <div
+          className={`flex items-center gap-6 pr-2 pl-4 sm:pl-5 ${home ? "h-14 sm:h-16 sm:pr-4 sm:pl-7" : "h-14"}`}
+        >
           <Link
             href="/"
             aria-label="Arbour, home"
             className="-mx-1 rounded-sm px-1 py-1.5 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
           >
-            <Wordmark title={null} className="text-title sm:text-section" />
+            <Wordmark
+              title={null}
+              className={
+                home
+                  ? "text-section sm:text-[1.875rem]"
+                  : "text-title sm:text-section"
+              }
+            />
           </Link>
 
-          <ul className="m-0 ml-auto hidden list-none items-center gap-1 p-0 lg:flex">
-            {NAV_LINKS.map((link) => (
+          <ul
+            className={`m-0 ml-auto hidden list-none items-center gap-1 p-0 lg:flex ${home ? "mr-auto" : ""}`}
+          >
+            {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   aria-current={current(link.href)}
                   onClick={(event) => onNavClick(event, link.href)}
-                  className={LINK}
+                  className={home ? `${LINK} text-bottle` : LINK}
                 >
                   {link.label}
                 </Link>
@@ -156,7 +183,10 @@ export function SiteNav() {
             >
               Log in
             </a>
-            <TrialLink size="sm" className="max-[379px]:hidden" />
+            <TrialLink
+              size={home ? "md" : "sm"}
+              className={home ? "max-[399px]:hidden" : "max-[379px]:hidden"}
+            />
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
@@ -176,7 +206,7 @@ export function SiteNav() {
             className="max-h-[calc(100dvh-var(--nav-gap)*2-3.5rem-2px)] animate-swap overflow-y-auto overscroll-contain border-t border-line px-2 pt-2 pb-3 lg:hidden"
           >
             <ul className="m-0 grid list-none gap-0.5 p-0">
-              {NAV_LINKS.map((link) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -194,8 +224,15 @@ export function SiteNav() {
                 </a>
               </li>
             </ul>
-            {/* The bar already carries the trial from 380px up. */}
-            <TrialLink size="md" className="mt-2 w-full min-[380px]:hidden" />
+            {/* The bar already carries the trial from 400px up. */}
+            <TrialLink
+              size="md"
+              className={
+                home
+                  ? "mt-2 w-full min-[400px]:hidden"
+                  : "mt-2 w-full min-[380px]:hidden"
+              }
+            />
           </div>
         ) : null}
 

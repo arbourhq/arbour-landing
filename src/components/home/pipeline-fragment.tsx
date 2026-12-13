@@ -3,7 +3,7 @@
 import { useCategory } from "@/components/category-context";
 
 /**
- * The hero's live fragment: the chosen category's pipeline, five stages in
+ * The vendor's live fragment: the chosen category's pipeline, five stages in
  * the vendor's own words with a count under each, drawn the way the console
  * draws a progress bar (a Panel hover track, a Bottle bar gliding to length,
  * the radius following the height). The last stage is the done pile, so it
@@ -44,15 +44,14 @@ export function PipelineFragment() {
               >
                 {stage}
               </span>
-              <span className="block h-2.5 overflow-hidden rounded-sm bg-panel-hover">
+              <span className="block h-3 overflow-hidden rounded-sm bg-panel-hover">
                 <span
-                  className={`pipe-bar block h-full rounded-sm transition-[width] duration-[320ms] ease-glide motion-reduce:transition-none ${
+                  className={`block h-full rounded-sm inset-shadow-[inset_0_-3px_0_rgba(5,33,23,.25)] transition-[width] duration-[320ms] ease-glide motion-reduce:transition-none ${
                     i === last ? "bg-sprout" : "bg-bottle"
                   }`}
                   style={
                     {
                       width: `${Math.max(4, (count / max) * 100)}%`,
-                      "--i": i,
                     } as React.CSSProperties
                   }
                 />

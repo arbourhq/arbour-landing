@@ -164,7 +164,6 @@ export function CaptureFrame({
   return (
     <figure ref={frame} className={`m-0 ${className ?? ""}`}>
       <div
-        data-arby-perch="capture"
         data-crop={cropped ? "on" : "off"}
         className="capture-crop relative overflow-hidden rounded-md border border-border-default bg-panel"
         style={{ ...(crop ? { aspectRatio: crop } : {}), ...focusStyle }}

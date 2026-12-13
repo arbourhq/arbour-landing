@@ -41,7 +41,7 @@ export type StageFact = {
 };
 
 export type Stage = {
-  id: string;
+  id: "enquiry" | "quote" | "booked" | "day" | "paid";
   index: string;
   /** Rail label, full and short. */
   name: string;

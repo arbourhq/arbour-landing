@@ -78,10 +78,10 @@ Named competitors: Studio Ninja, HoneyBook, Iris Works, Táve.
   has no customers it can name and no usage numbers, so it claims what the
   product does (with real captures) and never traction (who uses it, how much
   runs through it).
-- **Routes.** `/` (hero with category picker and the category's board, the
-  five-stage board with a real capture per stage, the quiet section with
-  automations and Arby, every vendor, pricing, FAQ, final call, and one
-  scroll companion), `/about`,
+- **Routes.** `/` (a miniature venue on a planner, an inline trade selector,
+  five illustrated links to real product recordings, the quiet section with
+  automations and Arby, every vendor, pricing, FAQ, final call, and a
+  fixed Arby Help button), `/about`,
   `/contact`, `/wedding-crm-australia` (Australian buying questions, real screens,
   current plans and migration details), `/bio` (phone-only link stack for Instagram, no nav or footer),
   `/privacy`, `/terms`.
@@ -98,10 +98,10 @@ Named competitors: Studio Ninja, HoneyBook, Iris Works, Táve.
 - **Copy lives in `src/content/`**, not in components: site facts, nav,
   categories, the five stages, pricing, FAQ, about, bio, contact. Each file's
   header comment states what it may and may not claim.
-- **Category picker.** Choosing one of the eleven categories, from the select
-  in the headline or the vendor tags, re-skins the hero pipeline (stage
-  names and counts), the vendor tags and the automation rule. All of that
-  data is illustrative, one vendor's book, and the panel says so.
+- **Category picker.** The inline trade selector in the introduction and the
+  vendor buttons share one selection. It sets the booking label, trade
+  miniature, automation example and sample pipeline in the vendor section. The
+  five recordings show the same seeded jobs for every trade.
 - **Product captures.** `public/product/*.webp` are help-centre screenshots
   of the seeded console from the main repo (`apps/web/public/help`), copied
   by hand. They are real screens with seed data (Acme Weddings, Ella & Jack)
@@ -183,11 +183,11 @@ Present:
   signatures; the site code does not reference them).
 - Brand artwork: wordmark and icon PNG/SVG in `public/`, `src/app/icon.svg`,
   `src/app/apple-icon.png`, `public/arbour-squares.png`.
-- Arby, the mascot: the standing and flying poses, vendored from the main
-  repo's kit (`packages/ui/src/components/arby`) into
-  `src/components/arby/poses/`, plus the perched pose's branch paths. One
-  scroll companion follows the home page; a still standing bird is the
-  reduced-motion fallback. Refresh the artwork from the kit.
+- The home page uses the product's ArbyMark in a fixed Help button and the
+  chat header. `public/arby.webp` comes directly from
+  `packages/ui/src/components/arby/avatar.webp` on the product repo's remote
+  `main` branch. The About page uses the kit's waving pose in
+  `src/components/arby/poses/`.
 - Real console captures in `public/product/` (24 screens, WebP, captured 4
   to 7 September 2026 from the seeded console, plus the Arby sheet copied
   from the help centre on 26 October 2026). Provenance is recorded in each
@@ -222,9 +222,9 @@ Absent. Do not fabricate:
 
 ## Accessibility & Inclusion
 
-- Reduced motion is honoured globally: `prefers-reduced-motion` in
-  `src/app/globals.css` stops the looping square animations, the category
-  cycle and the count tallies.
+- The home page respects `prefers-reduced-motion`. It stops automatic
+  movement in the 3D scenes and the count tallies. Visitors can still turn
+  objects, select stages and compare the two desk states by hand.
 - Text on white and panel grounds is Ink and its secondary steps, which all
   clear 4.5:1; text on Bottle is On dark or Sprout. Hairlines are Ink at low
   opacity, never grey, so contrast holds.

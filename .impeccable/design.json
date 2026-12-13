@@ -462,15 +462,15 @@
       },
       "hero": {
         "displayName": "Hero",
-        "purpose": "The home h1 only, with the category select inside it."
+        "purpose": "Page titles. The home headline uses its own fluid size."
       },
       "readout": {
         "displayName": "Readout",
-        "purpose": "The number that matters, such as a plan price. Tabular figures."
+        "purpose": "Tabular figures. Home plan prices use 48 to 64px."
       },
       "close": {
         "displayName": "Close",
-        "purpose": "The last headline on a Bottle band, home and about."
+        "purpose": "The final headline on Bottle. Home uses 0.94 line height."
       },
       "headline": {
         "displayName": "Headline",
@@ -478,7 +478,7 @@
       },
       "stage": {
         "displayName": "Stage",
-        "purpose": "Stage titles and the Bottle stage numbers beside them."
+        "purpose": "The Bottle title beside each recording."
       },
       "page-title": {
         "displayName": "Page title",
@@ -510,11 +510,11 @@
       },
       "mono-eyebrow": {
         "displayName": "Mono eyebrow",
-        "purpose": "Stage names in the strip, legal indices, console block heads."
+        "purpose": "Legal indices and console block headings."
       },
       "mono-label": {
         "displayName": "Mono label",
-        "purpose": "Captions, field labels, meta under prices and buttons."
+        "purpose": "Stage indices, captions, field labels and notes under prices and buttons."
       },
       "article-body": {
         "displayName": "Article body",
@@ -534,7 +534,7 @@
       {
         "name": "depth-panel",
         "value": "inset 0 0 0 1px rgba(23, 33, 27, 0.1)",
-        "purpose": "Inset hairline on the category select field."
+        "purpose": "Inset hairline around the vendor example and billing control."
       },
       {
         "name": "thumb",
@@ -544,7 +544,7 @@
       {
         "name": "lifted",
         "value": "0 10px 28px rgba(23, 33, 27, 0.13), 0 2px 5px rgba(23, 33, 27, 0.07)",
-        "purpose": "Floating chrome only: nav bar, stuck stage strip, menus, Arby Help panel."
+        "purpose": "Floating chrome including the nav, planner pins, menus and Arby Help."
       },
       {
         "name": "focus-outline",
@@ -554,19 +554,19 @@
       {
         "name": "field-focus",
         "value": "border-color: #0b4030; box-shadow: 0 0 0 3px rgba(11, 64, 48, 0.3)",
-        "purpose": "The kit's field focus on text inputs and the open category select."
+        "purpose": "The kit's field focus on text inputs."
       }
     ],
     "motion": [
       {
         "name": "curve-overshoot",
         "value": "cubic-bezier(0.34, 1.8, 0.45, 1)",
-        "purpose": "Pops, lifts, the category width, chevrons."
+        "purpose": "Pops, lifts, stage miniature tilts and chevrons."
       },
       {
         "name": "curve-glide",
         "value": "cubic-bezier(0.16, 0.84, 0.36, 1)",
-        "purpose": "Slides, fades, the capture zoom, stage hairlines, row develop."
+        "purpose": "Slides, fades, capture zoom, stage changes and row entrances."
       },
       {
         "name": "duration-fast",
@@ -586,7 +586,7 @@
       {
         "name": "duration-zoom",
         "value": "320ms",
-        "purpose": "Capture zoom and stage hairline fill."
+        "purpose": "Capture zoom and pipeline bar changes."
       },
       {
         "name": "lift",
@@ -601,7 +601,7 @@
       {
         "name": "flip",
         "value": "translateY(-0.12em) scaleY(0.64) to none, 0.34s overshoot",
-        "purpose": "A value changed in place: the category word, the price on the interval switch."
+        "purpose": "Prices on billing changes and counts in the pipeline and overview."
       }
     ],
     "breakpoints": [
@@ -672,25 +672,25 @@
       "name": "Category Chip",
       "kind": "chip",
       "refersTo": "button-secondary",
-      "description": "Vendor category chips with leaves; selected turns Bottle with the letterpress edge.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-leaf\" style=\"background:#9fe870\"></span>Photographers</button><button class=\"ds-chip\"><span class=\"ds-leaf\" style=\"background:#4e6df5\"></span>Florists</button><button class=\"ds-chip\"><span class=\"ds-leaf\" style=\"background:#b9a7ff\"></span>Celebrants</button></div>",
-      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid rgba(23, 33, 27, 0.12); border-radius: 6px; background: #ffffff; color: #17211b; font: 600 14px/1.4 'Instrument Sans', ui-sans-serif, sans-serif; cursor: pointer; transition: background-color 180ms, border-color 180ms; } .ds-chip:hover { border-color: rgba(23, 33, 27, 0.28); background: #f5f6f2; } .ds-chip[aria-pressed=true] { background: #0b4030; color: #f4f4f0; border-color: transparent; box-shadow: inset 0 -4px 0 rgba(11, 64, 48, 0.4); } .ds-chip:focus-visible { outline: 3px solid rgba(11, 64, 48, 0.55); outline-offset: 1px; } .ds-leaf { width: 7px; height: 7px; border-radius: 2px; flex-shrink: 0; }"
+      "description": "The selected trade turns Bottle with a Sprout tick and a letterpress edge.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--sprout, #9fe870)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Photographers</button><button class=\"ds-chip\" aria-pressed=\"false\">Florists</button><button class=\"ds-chip\" aria-pressed=\"false\">Celebrants</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(23, 33, 27, 0.12); border-radius: 6px; background: #ffffff; color: #17211b; font: 600 14px/1.4 'Instrument Sans', ui-sans-serif, sans-serif; cursor: pointer; transition: background-color 180ms, border-color 180ms; } .ds-chip:hover { border-color: rgba(23, 33, 27, 0.28); background: #f5f6f2; } .ds-chip[aria-pressed=true] { background: #0b4030; color: #f4f4f0; border-color: transparent; box-shadow: inset 0 -4px 0 rgba(11, 64, 48, 0.4); } .ds-chip:focus-visible { outline: 3px solid rgba(11, 64, 48, 0.55); outline-offset: 1px; } @media (prefers-reduced-motion: no-preference) { .ds-chip { transition: transform var(--duration-pop, 260ms) var(--curve-overshoot, cubic-bezier(0.34,1.8,0.45,1)); } .ds-chip:hover { transform: translateY(-3px); } }"
     },
     {
-      "name": "Stage Strip",
-      "kind": "custom",
-      "refersTo": "stage-strip",
-      "description": "The booking header's progress: passed dots and hairlines fill Sprout, the current stage sits in a Bottle chip.",
-      "html": "<ol class=\"ds-strip\"><li><span class=\"ds-step ds-passed\"><i></i>Enquiry in</span><b class=\"ds-join ds-on\"></b></li><li><span class=\"ds-step ds-current\"><i></i>Quote out</span><b class=\"ds-join\"></b></li><li><span class=\"ds-step\"><i></i>Booked</span><b class=\"ds-join\"></b></li><li><span class=\"ds-step\"><i></i>The day</span></li></ol>",
-      "css": ".ds-strip { display: flex; align-items: center; height: 48px; margin: 0; padding: 0 12px; list-style: none; background: #ffffff; border: 1px solid #efefec; border-radius: 6px; box-shadow: 0 10px 28px rgba(23, 33, 27, 0.13), 0 2px 5px rgba(23, 33, 27, 0.07); } .ds-strip li { display: flex; align-items: center; flex: 1; } .ds-strip li:last-child { flex: 0; } .ds-step { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 4px; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: #61615a; } .ds-step i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #6a6a62; box-sizing: border-box; } .ds-passed { color: #17211b; } .ds-passed i, .ds-current i { background: #9fe870; border: 0; } .ds-current { background: #0b4030; color: #f4f4f0; } .ds-join { flex: 1; height: 1px; margin: 0 12px; background: #efefec; } .ds-join.ds-on { background: #9fe870; }"
+      "name": "Stage index labels",
+      "kind": "nav",
+      "refersTo": "stage-index",
+      "description": "All five labels stay visible. The active stage has a white ground and a Bottle underline. Each label accompanies a miniature on the home page.",
+      "html": "<nav aria-label=\"Stages\" class=\"ds-index\"><a href=\"#stage-enquiry\" aria-current=\"step\">Enquiry</a><a href=\"#stage-quote\">Quote</a><a href=\"#stage-booked\">Booked</a><a href=\"#stage-day\">The day</a><a href=\"#stage-paid\">Paid</a></nav>",
+      "css": ".ds-index { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); background: var(--panel, #f5f6f2); border-bottom: 1px solid var(--border-default, rgba(23,33,27,0.1)); } .ds-index a { padding: 10px 2px; color: var(--bottle, #0b4030); text-align: center; text-decoration: none; font: 600 clamp(11px,3vw,14px)/1.4 var(--face-sans, 'Instrument Sans', sans-serif); transition: background-color var(--duration-base, 180ms); } .ds-index a:hover { background: var(--panel-hover, #edeee9); } .ds-index a[aria-current] { background: var(--page, #fff); box-shadow: inset 0 -3px 0 var(--bottle, #0b4030); } .ds-index a:focus-visible { outline: 3px solid var(--focus, rgba(11,64,48,0.55)); outline-offset: 1px; }"
     },
     {
-      "name": "Capture Frame with Claim",
-      "kind": "custom",
-      "refersTo": "capture-cell",
-      "description": "A real screen in a Panel cell beside a claim; a pointing claim takes Sprout Wash and rings its region in Sprout.",
-      "html": "<div class=\"ds-stage\"><div class=\"ds-capture-cell\"><div class=\"ds-capture\"><span class=\"ds-ring\"></span></div><p class=\"ds-caption\"><span></span>Screen recording, seed data</p></div><div class=\"ds-claim\"><h3>Holds expire on their own</h3><p>A pencilled date lets go when the hold runs out, and the next enquiry hears about it.</p></div></div>",
-      "css": ".ds-stage { display: grid; grid-template-columns: 2fr 1fr; border-top: 1px solid #efefec; } .ds-capture-cell { background: #f5f6f2; padding: 24px; } .ds-capture { position: relative; aspect-ratio: 16 / 10; background: #ffffff; border: 1px solid rgba(23, 33, 27, 0.1); border-radius: 6px; overflow: hidden; } .ds-ring { position: absolute; left: 12%; top: 20%; width: 40%; height: 18%; border-radius: 4px; background: rgba(159, 232, 112, 0.15); box-shadow: 0 0 0 2px #9fe870; } .ds-caption { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #61615a; } .ds-caption span { width: 7px; height: 7px; border-radius: 2px; background: #9fe870; } .ds-claim { padding: 24px 32px; border-left: 1px solid #efefec; background: #eafadd; } .ds-claim h3 { margin: 0; font: 600 15px/1.5 'Instrument Sans', ui-sans-serif, sans-serif; color: #17211b; } .ds-claim p { margin: 8px 0 0; font: 400 15px/1.5 'Instrument Sans', ui-sans-serif, sans-serif; color: #57574f; }"
+      "name": "Stage detail control",
+      "kind": "button",
+      "refersTo": "claim-pointing",
+      "description": "Show on screen highlights the measured regions. The pressed button returns to the recording.",
+      "html": "<button class=\"ds-detail\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M22 12h-4M6 12H2M12 6V2m0 20v-4\"/></svg>Show on screen</button> <button class=\"ds-detail\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M22 12h-4M6 12H2M12 6V2m0 20v-4\"/></svg>Back to demo</button>",
+      "css": ".ds-detail { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; background: var(--panel, #f5f6f2); color: var(--bottle, #0b4030); border: 0; border-radius: var(--radius-small, 4px); font: 600 13px/1.4 var(--face-sans, 'Instrument Sans', sans-serif); cursor: pointer; } .ds-detail:hover { background: var(--panel-hover, #edeee9); } .ds-detail[aria-pressed=true] { background: var(--sprout-wash, #eafadd); } .ds-detail:focus-visible { outline: 3px solid var(--focus, rgba(11,64,48,0.55)); outline-offset: 1px; } @media (max-width: 1023px) { .ds-detail { min-height: 44px; } }"
     },
     {
       "name": "Article reading",
@@ -702,10 +702,10 @@
   ],
   "narrative": {
     "northStar": "The Ruled Sheet",
-    "overview": "**Creative North Star: \"The Ruled Sheet\"**\n\nThe site is one printed run sheet, nav to footer, set in the console's own register. Every section is a full-bleed row whose top rule crosses the window; inside it the sheet is a single column whose two side rules run unbroken from the top of the window to the foot of the page, with a small ink registration cross wherever a row rule meets a column rule. Cells butt against each other inside that column and draw their own hairlines, so a claim always sits in a cell beside the real console screen that proves it.\n\nThe register is the software's, deliberately. White page, grey-green Panel cells, near-black Ink, Bottle for structure and one lit Sprout action per view. Corners are 6px, buttons carry a letterpress bottom edge, and only floating chrome casts a shadow. A visitor should finish the page thinking \"that is my console\", because the tokens here are the console kit's own (arbour/packages/ui/src/styles/globals.css) and the site only adds what a long marketing page needs: fluid display steps, the ruled sheet, the stage strip and the capture frame.\n\nThe world refuses the feature-card grid and the retired marketing look (Acid, Cream floods, square corners, the Acid stage rail). Colour arrives in whole rows or cells, never as tinted cards on white.",
+    "overview": "**Creative North Star: \"The Ruled Sheet\"**\n\nThe site is one printed run sheet, nav to footer, set in the console's own register. Every section is a full-bleed row whose top rule crosses the window; inside it the sheet is a single column whose two side rules run unbroken from the top of the window to the foot of the page, with a small ink registration cross wherever a row rule meets a column rule. Cells butt against each other inside that column and draw their own hairlines, so a claim always sits in a cell beside the real console screen that proves it.\n\nThe site uses the console kit's tokens (`arbour/packages/ui/src/styles/globals.css`). White page, grey-green Panel cells, near-black Ink, Bottle for structure and one lit Sprout action per view. Corners are 6px, buttons carry a letterpress bottom edge, and only floating chrome casts a shadow. The home page pairs miniature wedding objects with real console recordings.\n\nThe world refuses the feature-card grid and the retired marketing look (Acid, Cream floods, square corners, the Acid stage rail). Colour arrives in whole rows or cells, never as tinted cards on white.",
     "keyCharacteristics": [
       "One continuous ruled column, 1280px maximum, with registration marks at every crossing.",
-      "White by default; Panel for sunken cells; Bottle only for the close.",
+      "White by default, Panel for sunken cells and Bottle for the home overview and the close.",
       "Bricolage 800 hard left at fluid sizes, with optical size doing the tightening.",
       "Martian Mono as a small uppercase label voice: captions, field labels, indices, block heads.",
       "Real screens as proof, with claims that point at measured regions of them.",
@@ -719,12 +719,12 @@
       },
       {
         "name": "The Status Is Not Decoration Rule",
-        "body": "Coral and Ochre speak only for danger and warning. Category leaves use Bottle, Sprout, Cornflower and Lilac only.",
+        "body": "Coral and Ochre speak only for danger and warning.",
         "section": "colors"
       },
       {
         "name": "The Bottle Close Rule",
-        "body": "The Bottle band is reserved for the close: the final call to action and the footer under it. Inside a Bottle band the rules turn On Dark at 14%, the marks On Dark at 60%, and the focus ring Sprout at 70%.",
+        "body": "Bottle spans the final call to action and footer. The home page also uses a Bottle band for \"Nothing needs you.\" Inside a Bottle band the rules turn On Dark at 14%, the marks On Dark at 60%, and the focus ring Sprout at 70%.",
         "section": "colors"
       },
       {
@@ -749,7 +749,7 @@
       },
       {
         "name": "The Numbers Are Display Rule",
-        "body": "Prices, counts and stage numbers are Bricolage 800, never body.",
+        "body": "Set prices and pipeline counts in Bricolage 800. Stage indices use small mono labels.",
         "section": "typography"
       },
       {
@@ -774,7 +774,7 @@
       "Do let motion pop on the overshoot (`cubic-bezier(0.34, 1.8, 0.45, 1)`, 260ms) and slide on the glide (`cubic-bezier(0.16, 0.84, 0.36, 1)`, 180 to 320ms), and keep content visible when motion is reduced."
     ],
     "donts": [
-      "Don't build a feature-card grid or flood a mid-page section with colour; the Bottle band is the close and Pricing is the one Panel band.",
+      "Don't build a feature-card grid. Keep the home page's full Panel band for pricing.",
       "Don't put Acid or Cream on a screen.",
       "Don't use Coral or Ochre for anything but danger and warning.",
       "Don't set a mono kicker or eyebrow above a heading.",

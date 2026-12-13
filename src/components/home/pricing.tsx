@@ -1,5 +1,6 @@
 "use client";
 
+import { DeskObject } from "./miniatures/desk-object";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
@@ -11,20 +12,7 @@ import { trackRedditEvent } from "@/components/reddit-pixel";
 import { TrialLink } from "@/components/trial-link";
 import { buttonClass } from "@/components/ui/button";
 import { Row } from "@/components/ui/row";
-import { Split } from "@/components/motion/split";
-
-/**
- * A sunken Panel row with the three plans as white cells raised out of it,
- * ruled into the sheet rather than floated as cards. The price is the
- * readout, Bricolage 800 at the largest size it reaches outside the
- * statement, because a number that matters is never body copy.
- *
- * The interval switch is the console's segmented control: a Panel track, the
- * chosen segment white with the thumb shadow. Solo and Studio route to
- * sign-up, where the plan is picked and the trial starts; House is arranged
- * by hand, so it routes to a conversation.
- */
-
+const vases = { Solo: "solo", Studio: "studio", House: "house" } as const;
 const INTERVALS: { key: Interval; label: string }[] = [
   { key: "monthly", label: "Monthly" },
   { key: "yearly", label: "Yearly" },
@@ -61,24 +49,19 @@ export function Pricing() {
     <Row id="pricing" labelledBy="pricing-title" band="panel">
       <div
         ref={sectionRef}
-        data-reveal
-        className="grid gap-x-12 gap-y-6 px-5 pt-16 pb-10 sm:px-8 sm:pt-24 sm:pb-12 lg:grid-cols-12 lg:items-end lg:px-12"
+        className="flex flex-wrap items-center justify-between gap-6 px-5 pt-14 pb-9 sm:px-8 sm:pt-20 lg:px-12"
       >
-        <h2
-          id="pricing-title"
-          className="headline m-0 max-w-[16ch] text-headline text-ink lg:col-span-7"
-        >
-          <Split text="Cheaper than an hour of your time." />
-        </h2>
-        <div
-          className="reveal-rise flex flex-col items-start gap-5 lg:col-span-5"
-          style={{ "--reveal-delay": "260ms" } as React.CSSProperties}
-        >
-          <p className="m-0 max-w-[40ch] text-body text-ink-secondary">
-            Australian dollars, GST included. {TRIAL_DAYS} days free on Solo and
-            Studio, no card. Pay yearly and get two months free.
+        <div>
+          <h2 id="pricing-title" className="headline text-headline text-bottle">
+            Plans and pricing.
+          </h2>
+          <p className="mt-4 max-w-[50ch] text-lead text-ink-secondary">
+            Australian dollars, GST included. Try Solo or Studio free for{" "}
+            {TRIAL_DAYS} days. No card required.
           </p>
-          <fieldset className="m-0 inline-flex items-center gap-[3px] rounded-md border-0 bg-panel-hover p-1">
+        </div>
+        <div>
+          <fieldset className="m-0 inline-flex items-center gap-[3px] rounded-md border-0 bg-page p-1 inset-shadow-depth-panel">
             <legend className="sr-only">Billing interval</legend>
             {INTERVALS.map((option) => {
               const on = option.key === interval;
@@ -88,9 +71,9 @@ export function Pricing() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setInterval(option.key)}
-                  className={`rounded-sm px-3.5 py-2 text-ui font-semibold transition-colors duration-[var(--duration-base)] max-lg:min-h-11 ${
+                  className={`min-h-11 rounded-sm px-6 py-2 text-ui font-semibold transition-colors duration-[var(--duration-base)] max-lg:min-h-11 ${
                     on
-                      ? "bg-page text-ink shadow-thumb"
+                      ? "bg-bottle text-on-dark inset-shadow-depth-button"
                       : "text-ink-secondary hover:text-ink"
                   }`}
                 >
@@ -99,36 +82,42 @@ export function Pricing() {
               );
             })}
           </fieldset>
+          <p className="mt-2 text-ui text-ink-secondary">
+            Pay yearly and get two months free.
+          </p>
         </div>
       </div>
 
-      <div
-        data-arby-perch="pricing"
-        className="cell-rule-t grid lg:grid-cols-3"
-      >
+      <div className="grid gap-4 px-5 sm:px-8 lg:grid-cols-3 lg:px-12">
         {TIERS.map((tier, i) => (
           <div
             key={tier.name}
-            className={`develop flex flex-col bg-page px-5 py-8 sm:px-8 sm:py-10 lg:px-8 xl:px-10 ${
-              i > 0 ? "border-t border-rule lg:border-t-0 lg:border-l" : ""
-            }`}
-            style={{ "--develop-at": `${i * 1.5}%` } as React.CSSProperties}
+            className="group flex min-w-0 flex-col rounded-md bg-page px-6 pt-4 pb-6 inset-shadow-[inset_0_0_0_1px_var(--border-default),inset_0_-5px_0_var(--border-default)] sm:px-8 sm:pb-9 lg:px-6 xl:px-8"
           >
-            <div className="flex flex-wrap items-center gap-3">
-              <h3 className="headline m-0 text-page-title text-ink">
-                {tier.name}
-              </h3>
-              {tier.enterprise ? (
-                <span className="mono-label rounded-sm bg-cornflower-wash px-2 py-1.5 font-semibold text-cornflower-ink">
-                  Enterprise
-                </span>
-              ) : null}
+            <div className="flex items-center justify-between gap-1">
+              <div>
+                <h3 className="headline text-page-title text-bottle">
+                  {tier.name}
+                </h3>
+                {tier.enterprise && (
+                  <span className="mono-label mt-1 inline-block rounded-sm bg-cornflower-wash px-2 py-1.5 font-semibold text-cornflower-ink">
+                    Enterprise
+                  </span>
+                )}
+              </div>
+              <DeskObject
+                subject={vases[tier.name]}
+                label={`Turn the ${tier.name} flowers`}
+                delay={i * 74}
+                replayOn={interval}
+                className="size-24 sm:size-28"
+              />
             </div>
-            <p className="m-0 mt-3 max-w-[34ch] text-body text-ink-secondary lg:min-h-[4.5em]">
+            <p className="max-w-[34ch] text-body text-ink-secondary lg:min-h-[4.5em]">
               {tier.who}
             </p>
 
-            <div className="mt-8 flex flex-col justify-end lg:min-h-[6.25rem]">
+            <div className="mt-6 flex min-h-24 flex-col justify-end border-t border-dashed border-input pt-6 lg:min-h-32">
               {tier.price === null ? (
                 <span className="headline text-page-title text-ink">
                   By arrangement
@@ -136,7 +125,7 @@ export function Pricing() {
               ) : (
                 <span
                   key={interval}
-                  className="headline animate-flip text-readout text-ink tabular-nums"
+                  className="headline animate-flip text-[clamp(3rem,5vw,4rem)] leading-[.92] text-ink tabular-nums"
                 >
                   $
                   {yearly
@@ -146,7 +135,7 @@ export function Pricing() {
               )}
               <span className="mono-label mt-2 text-ink-muted">
                 {tier.price === null
-                  ? "email us"
+                  ? "Contact Ben or Alex"
                   : yearly
                     ? "AUD a year"
                     : "AUD a month"}
@@ -187,12 +176,11 @@ export function Pricing() {
         ))}
       </div>
 
-      <p className="cell-rule-t m-0 px-5 py-6 text-body text-ink-secondary sm:px-8 lg:px-12">
-        Studio grows past eight people at ${EXTRA_SEAT.monthly} a month per
-        seat, or ${EXTRA_SEAT.yearly} a year. Yearly is twelve months for the
-        price of ten. One trial per person, ever; the plan you pick at sign-up
-        applies from day one, and billing starts when the trial ends. Refer
-        another vendor and you get 10% off your plan for 24 months once they
+      <p className="max-w-[88ch] px-5 pt-8 pb-14 text-body text-ink-secondary sm:px-8 sm:pb-20 lg:px-12">
+        Extra Studio seats cost ${EXTRA_SEAT.monthly} a month or $
+        {EXTRA_SEAT.yearly} a year each. You get one trial per person, with your
+        chosen plan from day one. Billing starts when the trial ends. Refer
+        another vendor and get 10% off your base plan for 24 months once they
         pay.
       </p>
     </Row>

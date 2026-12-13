@@ -1,4 +1,6 @@
-# Arby follows the reader
+# Arby follows the reader (archived)
+
+The home page now uses a fixed Arby Help button. See [the current brand guidance](brand.md#arby-the-mascot). The notes below describe the retired implementation.
 
 Research and implementation decision, 17 September 2026.
 

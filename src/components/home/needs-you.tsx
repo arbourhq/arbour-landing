@@ -10,10 +10,7 @@ import { buttonClass } from "@/components/ui/button";
  * waiting on a person, with its count beside it. When the block comes into
  * view the counts run down, a row leaves the moment its count reaches zero,
  * and the block ends on the empty state the console shows on that day.
- * Which is the paragraph beside it, demonstrated.
- *
- * Illustrative counts, labelled. Reduced motion skips straight to the clear
- * desk; "Run it again" replays for anyone who wants the before.
+ * With reduced motion, visitors can switch between the two still states.
  */
 
 type Tone = "danger" | "info" | "warning";
@@ -32,20 +29,29 @@ const BADGE: Record<Tone, string> = {
 };
 
 const STEP_MS = 340;
+const waiting = START.map(({ count }) => count);
+const empty = START.map(() => 0);
 
 export function NeedsYou() {
-  const [counts, setCounts] = useState(() => START.map((row) => row.count));
-  const [run, setRun] = useState(0);
+  const [counts, setCounts] = useState(waiting);
+  const [still, setStill] = useState(false);
   const box = useRef<HTMLElement>(null);
   const clear = counts.every((count) => count === 0);
 
   useEffect(() => {
-    const node = box.current;
-    if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCounts(START.map(() => 0));
-      return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function sync() {
+      setStill(preference.matches);
+      setCounts(preference.matches ? empty : waiting);
     }
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const node = box.current;
+    if (!node || still || clear) return;
 
     let timer: ReturnType<typeof setTimeout> | undefined;
     const tick = () => {
@@ -73,7 +79,7 @@ export function NeedsYou() {
       observer.disconnect();
       clearTimeout(timer);
     };
-  }, [run]);
+  }, [still, clear]);
 
   return (
     <figure
@@ -97,7 +103,7 @@ export function NeedsYou() {
             <li
               key={row.label}
               aria-hidden={gone}
-              className={`grid transition-[grid-template-rows,opacity] duration-[320ms] ease-glide ${
+              className={`grid transition-[grid-template-rows,opacity] duration-[320ms] ease-glide motion-reduce:transition-none ${
                 gone
                   ? "grid-rows-[0fr] opacity-0"
                   : "grid-rows-[1fr] opacity-100"
@@ -124,12 +130,13 @@ export function NeedsYou() {
       </ul>
 
       <div
-        className={`grid transition-[grid-template-rows] duration-[320ms] ease-glide ${
+        aria-hidden={!clear}
+        className={`grid transition-[grid-template-rows] duration-[320ms] ease-glide motion-reduce:transition-none ${
           clear ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
         <div className="overflow-hidden">
-          <div className="px-5 pt-2 pb-5">
+          <div className="px-5 pt-2">
             <div
               className={`flex flex-col items-start gap-2 rounded-md border border-dashed border-line p-6 ${
                 clear ? "animate-pop-in" : ""
@@ -142,21 +149,24 @@ export function NeedsYou() {
                 Enjoy it while it lasts. The moment an enquiry lands or an
                 invoice runs late, it turns up here first.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setCounts(START.map((row) => row.count));
-                  setRun((n) => n + 1);
-                }}
-                className={buttonClass("ghost", "sm", "-ml-2 mt-1")}
-              >
-                <RotateCcw aria-hidden />
-                Run it again
-              </button>
             </div>
           </div>
         </div>
       </div>
+      {(still || clear) && (
+        <button
+          type="button"
+          className={buttonClass("ghost", "sm", "mx-3 my-2")}
+          onClick={() => setCounts(clear ? waiting : empty)}
+        >
+          {!still && <RotateCcw aria-hidden />}
+          {still
+            ? clear
+              ? "Show example tasks"
+              : "Show clear desk"
+            : "Run it again"}
+        </button>
+      )}
     </figure>
   );
 }

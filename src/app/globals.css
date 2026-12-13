@@ -83,8 +83,7 @@
   --face-mono: var(--font-martian), ui-monospace, monospace;
 
   /* SiteNav measures itself into --nav-h. Anchors clear the floating bar
-     plus its 12px offset and a breath of air. Both in px: the stage strip
-     and the stages read them back with parseFloat. */
+     plus its 12px offset and a breath of air. Both values are in pixels. */
   --nav-h: 56px;
   --nav-gap: 12px;
 }
@@ -132,8 +131,7 @@
   /* The site's display steps, fluid between a phone and a wide desktop.
      Stage titles top out at the console's display step; section heads at
      56px; the hero at 96px; one statement per page above that, sized so it
-     holds one line from a laptop up. The hero's floor is set by the longest
-     category name inside its select on a 360px phone. */
+     holds one line from a laptop up. The hero's floor is set for narrow phones. */
   --text-stage: clamp(1.75rem, 1.1rem + 2vw, 2.75rem); /* 28 to 44 */
   --text-stage--line-height: 0.95;
   --text-headline: clamp(2rem, 1.25rem + 2.6vw, 3.5rem); /* 32 to 56 */
@@ -278,8 +276,7 @@
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
     /* Anchors clear the floating nav exactly. SiteNav writes --nav-h; this
-       is the only place the offset is set. Stage rows add the strip's
-       height on top through their own scroll-margin. */
+       is the only place the offset is set. */
     scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) * 2);
   }
 
@@ -383,7 +380,7 @@
   }
 
   /* The column's width, shared by the sheet and by the floating chrome that
-     lines up with it (the nav bar, the stage strip). */
+     lines up with it (the nav bar). */
   .sheet,
   .sheet-frame {
     width: min(100% - 1.5rem, 80rem);
@@ -557,14 +554,6 @@
     animation: wipe 0.7s var(--curve-glide) both;
     animation-delay: var(--reveal-delay, 0ms);
   }
-  /* A pipeline's bars draw out from the left once their frame is in. */
-  :is([data-reveal][data-shown], .reveal-now) .pipe-bar {
-    transform-origin: left center;
-    animation: draw 0.6s var(--curve-glide) both;
-    animation-delay: calc(
-      var(--reveal-delay, 0ms) + 420ms + var(--i, 0) * 70ms
-    );
-  }
   :is([data-reveal][data-shown], .reveal-now) .reveal-wipe img,
   :is([data-reveal][data-shown], .reveal-now).reveal-wipe img {
     animation: settle 1.1s var(--curve-glide) both;
@@ -612,32 +601,6 @@
   }
   to {
     transform: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   The stage dock: the record's progress, floating at the foot of the window
-   while the five stages are on screen. It lifts in on the overshoot curve and
-   glides away, so the nav stays the only bar at the top.
-   --------------------------------------------------------------------------- */
-.stage-dock {
-  transform: translateY(calc(100% + 2rem));
-  opacity: 0;
-  transition:
-    transform var(--duration-pop) var(--curve-glide),
-    opacity var(--duration-base) var(--curve-glide);
-}
-.stage-dock[data-shown="true"] {
-  transform: none;
-  opacity: 1;
-  transition:
-    transform 380ms var(--curve-overshoot),
-    opacity var(--duration-base) var(--curve-glide);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stage-dock[data-shown="true"] li {
-    animation: rise 0.42s var(--curve-glide) both;
-    animation-delay: calc(80ms + var(--i, 0) * 45ms);
   }
 }
 
